@@ -5,6 +5,9 @@ import { T } from '../i18n.js';
 
 const PROMPT = /ch> $/;
 
+// ¿Las cadenas `version`/`info` son de un DipStick? (no hay un texto documentado: se acepta «dipstick», «dude tested» o «DT-1.x»)
+export const esDipStick = texto => /dip\s*stick|dude\s*tested|\bDT[-_ ]?\d+\.\d+/i.test(String(texto));
+
 // Error del equipo con un codigo que la interfaz puede tratar:
 //  cancelado (no se eligio puerto), ocupado (otro programa lo usa), permiso, sin_respuesta,
 //  desconectado (se perdio el cable a mitad), respuesta (datos incompletos), ocupado_interno (uso simultaneo).
@@ -52,7 +55,11 @@ export class DriverNanoVNAH {
       let info = '';
       try { info = (await this._cmd('info', 3000)).split(/\r?\n/).map(s => s.trim()).filter(l => l && l !== 'info' && l !== 'ch>').join(' '); } catch (e) { if (e?.codigo === 'desconectado') throw e; }
       this.info = info;
-      this.aviso = /nano|vna|dislord/i.test(`${this.version} ${info}`) ? '' : T('El equipo no se identifica como NanoVNA; si las medidas salen raras, comprueba que has elegido el puerto correcto.');
+      // DipStick (HamRadioDude, «Dude Tested», DT-1.x): fork de NanoVNA-D/DiSlord con el mismo shell y USB (0483:5740); el H4 admite
+      // hasta 201 puntos por scan y el Lite 101, así que los 101 de siempre valen en los dos.
+      const dipstick = esDipStick(`${this.version} ${info}`);
+      if (dipstick) { this.id = 'nanovna-dipstick'; this.nombre = 'NanoVNA DipStick (DT)'; }
+      this.aviso = dipstick || /nano|vna|dislord/i.test(`${this.version} ${info}`) ? '' : T('El equipo no se identifica como NanoVNA; si las medidas salen raras, comprueba que has elegido el puerto correcto.');
     } catch (e) {
       await this.disconnect();
       throw e;

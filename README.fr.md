@@ -52,7 +52,7 @@ Smith, impédance, ROS, phase, temps de groupe). Il convient à **n'importe quel
 
 | Appareil | État |
 |---|---|
-| NanoVNA-H / H4 avec firmware **DiSlord** 1.2.x (jusqu'à 2,7 GHz) | Pris en charge (pilote `js/drivers/nanovna-h.js`) ; non essayé avec le matériel connecté |
+| NanoVNA-H / H4 avec firmware **DiSlord** 1.2.x (jusqu'à 2,7 GHz) et [**DipStick**](https://github.com/HamRadioDude/NanoVNA-DipStick) (fork de DiSlord, même protocole ; testé uniquement avec l'émulateur) | Pris en charge (pilote `js/drivers/nanovna-h.js`) ; non essayé avec le matériel connecté |
 | NanoVNA V2, V2 Plus4, F V3, LiteVNA (jusqu'à 6 GHz) | Prévu : les bandes jusqu'à 6 GHz sont déjà dans `bandas.json` ; les pilotes manquent |
 
 ## Comment l'utiliser

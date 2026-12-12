@@ -51,7 +51,7 @@ dort resoniert, wo du es willst, ob du sie **verlängern oder kürzen musst und 
 
 | Gerät | Status |
 |---|---|
-| NanoVNA-H / H4 mit **DiSlord**-Firmware 1.2.x (bis 2,7 GHz) | Unterstützt (Treiber `js/drivers/nanovna-h.js`); mit angeschlossener Hardware noch nicht erprobt |
+| NanoVNA-H / H4 mit **DiSlord**-Firmware 1.2.x (bis 2,7 GHz) und [**DipStick**](https://github.com/HamRadioDude/NanoVNA-DipStick) (DiSlord-Fork, gleiches Protokoll; nur mit Emulator getestet) | Unterstützt (Treiber `js/drivers/nanovna-h.js`); mit angeschlossener Hardware noch nicht erprobt |
 | NanoVNA V2, V2 Plus4, F V3, LiteVNA (bis 6 GHz) | Geplant: Bänder bis 6 GHz stehen schon in `bandas.json`; Treiber fehlen |
 
 ## So benutzt du ihn

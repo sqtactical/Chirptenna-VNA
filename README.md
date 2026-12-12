@@ -48,7 +48,7 @@ de grupo). Sirve para **cualquier antena**; nació dentro del proyecto [Chirpten
 
 | Equipo | Estado |
 |---|---|
-| NanoVNA-H / H4 con firmware **DiSlord** 1.2.x (hasta 2,7 GHz) | Soportado (driver `js/drivers/nanovna-h.js`); sin probar con el hardware conectado |
+| NanoVNA-H / H4 con firmware **DiSlord** 1.2.x (hasta 2,7 GHz) y [**DipStick**](https://github.com/HamRadioDude/NanoVNA-DipStick) (fork de DiSlord, mismo protocolo; solo probado con emulador) | Soportado (driver `js/drivers/nanovna-h.js`); sin probar con el hardware conectado |
 | NanoVNA V2, V2 Plus4, F V3, LiteVNA (hasta 6 GHz) | Previsto: las bandas hasta 6 GHz ya están en `bandas.json`; faltan los drivers |
 
 ## Cómo usarlo

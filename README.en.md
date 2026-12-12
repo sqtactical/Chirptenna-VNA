@@ -52,7 +52,7 @@ chart, impedance, SWR, phase, group delay). It works for **any antenna**; it was
 
 | Device | Status |
 |---|---|
-| NanoVNA-H / H4 with **DiSlord** firmware 1.2.x (up to 2.7 GHz) | Supported (driver `js/drivers/nanovna-h.js`); not tried with the hardware connected |
+| NanoVNA-H / H4 with **DiSlord** firmware 1.2.x (up to 2.7 GHz) and [**DipStick**](https://github.com/HamRadioDude/NanoVNA-DipStick) (a DiSlord fork, same protocol; emulator-tested only) | Supported (driver `js/drivers/nanovna-h.js`); not tried with the hardware connected |
 | NanoVNA V2, V2 Plus4, F V3, LiteVNA (up to 6 GHz) | Planned: bands up to 6 GHz are already in `bandas.json`; drivers are missing |
 
 ## How to use it
