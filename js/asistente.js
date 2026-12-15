@@ -8,10 +8,10 @@ import {
 } from './calibracion.js';
 
 const PASOS = [
-  { id: 'open', titulo: T('OPEN (abierto)'), instr: T('Conecta el patrón OPEN en el extremo del cable, justo donde luego irá la antena. Si tu kit no trae OPEN, deja el conector al aire, sin nada conectado.') },
-  { id: 'short', titulo: T('SHORT (cortocircuito)'), instr: T('Quita el OPEN y conecta el patrón SHORT (cortocircuito) en el mismo punto.') },
-  { id: 'load', titulo: T('LOAD (carga de 50 Ω)'), instr: T('Quita el SHORT y conecta la carga de 50 Ω (LOAD) en el mismo punto.') },
-  { id: 'verif', titulo: T('Verificación (opcional)'), instr: T('Desconecta la carga y vuelve a conectarla. Así se comprueba que la calibración se repite bien al reconectar.') },
+  { id: 'open', titulo: T('OPEN (abierto)'), instr: T('Conecta el cable al puerto CH0 del NanoVNA (el de S11 o reflexión; no uses CH1) y pon el patrón OPEN en el extremo libre del cable, justo donde luego irá la antena. Si tu kit no trae OPEN, deja el conector al aire, sin nada conectado.') },
+  { id: 'short', titulo: T('SHORT (cortocircuito)'), instr: T('Quita el OPEN y conecta el patrón SHORT (cortocircuito) en el mismo punto: el extremo del cable que sale del puerto CH0 (S11).') },
+  { id: 'load', titulo: T('LOAD (carga de 50 Ω)'), instr: T('Quita el SHORT y conecta la carga de 50 Ω (LOAD) en el mismo punto: el extremo del cable que sale del puerto CH0 (S11).') },
+  { id: 'verif', titulo: T('Verificación (opcional)'), instr: T('Desconecta la carga (sigue en el cable del puerto CH0) y vuelve a conectarla. Así se comprueba que la calibración se repite bien al reconectar.') },
 ];
 
 // Juegos de calibracion: en memoria y en localStorage
@@ -75,7 +75,7 @@ export function crearAsistente({ contenedor, getDriver, getRangoPlan, onCambio, 
     const opts = almacen.lista.map(j => `<option value="${esc(j.id)}" ${j.id === S.juegoId ? 'selected' : ''}>${esc(j.nombre)} (${T('{0} tramos', j.segmentos.length)})</option>`).join('');
     contenedor.innerHTML = `
       <h3>${T('Calibración guiada')}</h3>
-      <p>${T('Se calibra el equipo con tres patrones (OPEN, SHORT y LOAD) <b>en el extremo del cable, donde irá la antena</b>. Puedes hacerlo en <b>uno o varios tramos de frecuencia</b>: cada tramo se guarda al terminarlo, así que puedes parar y seguir otro día. Usa siempre el mismo cable y los mismos adaptadores para todos los tramos.')}</p>
+      <p>${T('Se calibra el equipo con tres patrones (OPEN, SHORT y LOAD) <b>en el extremo del cable, donde irá la antena</b>. <b>Todo va al puerto CH0 (S11) del NanoVNA</b>: el cable, los patrones y luego la antena; el CH1 (S21) no se usa. Puedes hacerlo en <b>uno o varios tramos de frecuencia</b>: cada tramo se guarda al terminarlo, así que puedes parar y seguir otro día. Usa siempre el mismo cable y los mismos adaptadores para todos los tramos.')}</p>
       <p class="leyenda">${nSug > 1 ? T('Rango propuesto: {0}. Para esa medida conviene {1} tramos.', esc(r.desc), nSug) : T('Rango propuesto: {0}. Para esa medida conviene 1 tramo.', esc(r.desc))}</p>
       <div class="campos">
         <label>${T('Desde (MHz)')}<input id="pl-ini" type="number" step="any" value="${+(r.fIni / 1e6).toPrecision(6)}"></label>

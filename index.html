@@ -35,15 +35,15 @@
   <section class="tarjeta">
     <h2 data-t>Pasos</h2>
     <ol class="solo-simple">
-      <li data-t>Conecta el NanoVNA por USB y pulsa <b>Conectar</b>.</li>
-      <li data-t>Calibra con el <b>asistente de calibración</b> (open, short, load) en el extremo del cable. Puedes hacerlo por tramos y completarlo otro día.</li>
-      <li data-t>Elige la <b>banda objetivo</b>, conecta la antena, pulsa <b>Medir</b> y aléjate durante la cuenta atrás.</li>
+      <li data-t>Conecta el NanoVNA por USB y pulsa <b>Conectar</b>. Enchufa el cable al puerto <b>CH0 (S11)</b> del NanoVNA: es el único que se usa, nunca el CH1.</li>
+      <li data-t>Calibra con el <b>asistente de calibración</b> (open, short, load) en el extremo del cable que sale de CH0. Puedes hacerlo por tramos y completarlo otro día.</li>
+      <li data-t>Elige la <b>banda objetivo</b>, conecta la antena en ese mismo extremo del cable (puerto <b>CH0</b>), pulsa <b>Medir</b> y aléjate durante la cuenta atrás.</li>
       <li data-t>Te diré si debes <b>alargar o cortar</b> la antena y cuánto.</li>
     </ol>
     <details class="solo-simple ayuda">
       <summary data-t>Cómo montar la medida (con dibujos)</summary>
       <div class="figuras">
-        <figure><img src="img/montaje/cadena.svg" alt="" width="420" height="140"><figcaption data-t>Calibra y mide en el extremo del cable, donde luego irá la antena, no en el equipo. Usa siempre el mismo cable.</figcaption></figure>
+        <figure><img src="img/montaje/cadena.svg" alt="" width="420" height="140"><figcaption data-t>El cable va al puerto CH0 (S11) del NanoVNA. Calibra y mide en el extremo del cable, donde luego irá la antena, no en el equipo. Usa siempre el mismo cable.</figcaption></figure>
         <figure><img src="img/montaje/open.svg" alt="" width="420" height="140"><figcaption data-t>OPEN: el conector al aire, sin nada conectado.</figcaption></figure>
         <figure><img src="img/montaje/short.svg" alt="" width="420" height="140"><figcaption data-t>SHORT: el conector con el cortocircuito puesto.</figcaption></figure>
         <figure><img src="img/montaje/load.svg" alt="" width="420" height="140"><figcaption data-t>LOAD: la carga de 50 Ω puesta en el conector.</figcaption></figure>
@@ -52,7 +52,7 @@
       <p data-t class="leyenda">Adaptadores: el SMA y el RP-SMA parecen iguales pero no encajan (en el RP-SMA el pin y el agujero están cambiados). El u.FL (IPEX) es diminuto y aguanta pocas conexiones: úsalo solo con un latiguillo hacia SMA.</p>
     </details>
     <ol class="solo-avanzado">
-      <li data-t>Conecta el NanoVNA por USB y calíbralo en el extremo del cable.</li>
+      <li data-t>Conecta el NanoVNA por USB, el cable al puerto CH0 (S11) y calíbralo en el extremo del cable.</li>
       <li data-t>Ajusta el rango, los puntos y el espaciado, y pulsa <b>Medir</b>.</li>
       <li data-t>Explora la carta de Smith, la impedancia, la fase y el retardo con el cursor, y descarga CSV, Touchstone (.s1p) o el informe PDF.</li>
     </ol>
