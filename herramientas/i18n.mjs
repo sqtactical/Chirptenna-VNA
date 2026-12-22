@@ -126,7 +126,7 @@ export function todasLasClaves() {
 const idiomasDir = rel('idiomas');
 const codigos = () => (fs.existsSync(idiomasDir) ? fs.readdirSync(idiomasDir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)) : []);
 const leer = c => JSON.parse(fs.readFileSync(path.join(idiomasDir, `${c}.json`), 'utf8'));
-const guardar = (c, j) => fs.writeFileSync(path.join(idiomasDir, `${c}.json`), JSON.stringify(j, null, 1) + '\n', 'utf8');
+const guardar = (c, j) => fs.writeFileSync(path.join(idiomasDir, `${c}.json`), JSON.stringify(j, null, 2) + '\n', 'utf8');
 // {n} de la clave y de la traduccion deben coincidir
 const marcas = s => [...s.matchAll(/\{\d+\}/g)].map(m => m[0]).sort().join('');
 

@@ -60,7 +60,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .boton-icono { padding: 0; }
 
 #estado { margin-top: .6rem; color: var(--suave); min-height: 1.4em; }
-#estado.error { color: var(--error); }
+#estado.error, #tdr-nota.error, #s21-nota.error { color: var(--error); }
 
 canvas { width: 100%; height: 320px; display: block; }
 .leyenda { color: var(--suave); font-size: .8rem; }
@@ -162,7 +162,7 @@ body[data-modo="simple"] #grillo[data-activo="1"] { display: flex; }
 .boton-ayuda { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--borde); background: transparent; color: var(--suave); font-size: .8rem; cursor: pointer; vertical-align: middle; }
 
 /* Herramientas de radioaficionado y modo en vivo */
-#tarjeta-ham details { margin: 0.6rem 0; }
+#tarjeta-ham details, #tarjeta-extra details { margin: 0.6rem 0; }
 #tarjeta-ham summary { cursor: pointer; font-weight: 600; }
 .envivo { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.6rem; padding: 0.6rem 0.9rem; border: 1px solid var(--linea, #8884); border-radius: 10px; }
 .envivo b { font-size: 2rem; font-variant-numeric: tabular-nums; }

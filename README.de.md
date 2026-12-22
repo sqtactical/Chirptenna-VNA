@@ -40,6 +40,7 @@ dort resoniert, wo du es willst, ob du sie **verlängern oder kürzen musst und 
 - **Antennen vergleichen**: mehrere Messungen mit Namen speichern und in Tabelle und Diagramm vergleichen.
 - **Amateurfunk-Werkzeuge** (erweiterter Modus): L-Anpassnetzwerk mit E24-Werten, Messung von Koaxkabel und Stubs, Kabel aus
   der Messung herausrechnen, Güte von Sperrkreisen und Resonatoren, Prüfung einer Mantelwellensperre oder eines 1:1-Baluns und des EFHW-Übertragers (9:1, 49:1, 64:1), „Live“-Modus zum Einstellen eines Tuners und Urteil pro Band für Multiband-Antennen.
+- **Kabel und zwei Ports** (erweiterter Modus): TDR zeigt, in wie vielen Metern ein Kabelfehler liegt, und S21 über CH1 misst Filter, Dämpfungsglieder, Kabeldämpfung und den Gewinnunterschied zweier Antennen. Nur mit simulierten Daten getestet.
 - **Expertenwerkzeuge**: Vergleich mit einer Touchstone-Datei (`.s1p`/`.s2p`) oder mit der `resultado.json` einer
   Chirptenna-Simulation (schätzt die reale εr), Mitteln von Sweeps mit geschätztem Rauschen und eine Konsolen-API (`window.chirptenna`).
 - **Urteil vorlesen**.

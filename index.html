@@ -147,6 +147,60 @@
     <div data-t id="estado" role="status" aria-live="polite">Listo para conectar.</div>
   </section>
 
+  <section class="tarjeta solo-avanzado" id="tarjeta-extra">
+    <h2 data-t>Cables y dos puertos</h2>
+    <details id="extra-tdr">
+      <summary data-t>Buscar fallos en un cable (TDR)</summary>
+      <p data-t class="leyenda">Dice a cuántos metros está un conector malo, un empalme, un corte o el final del cable. Calibra en el puerto <b>CH0 (S11)</b>, o en el extremo del latiguillo que salga de él, y enchufa ahí el cable que quieres revisar, con el otro extremo al aire. Las distancias se cuentan desde donde calibraste.</p>
+      <div class="campos">
+        <label><span data-t>Largo máximo a revisar (m)</span><input id="tdr-largo" type="number" step="any" min="0.1" value="25"></label>
+        <label><span data-t>Factor de velocidad</span><input id="tdr-vf" type="number" step="0.01" min="0.3" max="1" value="0.66"></label>
+        <label><span data-t>Frecuencia máxima (MHz)</span><input id="tdr-fmax" type="number" step="any" min="1" value="900"></label>
+      </div>
+      <div data-t class="leyenda">Factores de velocidad habituales: 0,66 en RG-58 y RG-213, 0,70 en RG-316 y 0,85 en LMR-400. Míralo en la hoja de datos del tuyo o mídelo en «Coaxial y stubs».</div>
+      <div class="botones"><button data-t id="tdr-medir" class="primario" type="button">Medir el cable</button></div>
+      <div class="leyenda" id="tdr-nota" role="status"></div>
+      <div id="tdr-resultado" hidden>
+        <div class="tabla-scroll"><table id="tdr-tabla"></table></div>
+        <canvas id="tdr-g"></canvas>
+        <canvas id="tdr-gz"></canvas>
+        <div data-t class="leyenda">La pérdida del cable hace que los fallos lejanos parezcan más pequeños y falsea la impedancia que sale después de cada fallo.</div>
+      </div>
+    </details>
+    <details id="extra-s21">
+      <summary data-t>Medir entre dos puertos (S21): filtros, atenuadores, cables y antenas</summary>
+      <p data-t class="leyenda">Es la única medida que usa también el <b>CH1 (S21)</b>: la señal sale por CH0, atraviesa el dispositivo y entra por CH1. Hacen falta dos cables, uno en cada puerto.</p>
+      <p data-t class="alpha">No conectes nunca al NanoVNA una emisora ni la salida de un amplificador sin un atenuador delante: el CH1 se estropea con demasiada señal.</p>
+      <div class="campos">
+        <label><span data-t>Desde (MHz)</span><input id="s21-ini" type="number" step="any" min="0.05" value="700"></label>
+        <label><span data-t>Hasta (MHz)</span><input id="s21-fin" type="number" step="any" min="0.05" value="1000"></label>
+        <label><span data-t>Puntos</span><input id="s21-n" type="number" min="11" max="2001" value="301"></label>
+        <label><span data-t>Ver el valor a (MHz)</span><input id="s21-f" type="number" step="any" min="0.05" value="868"></label>
+      </div>
+      <ol>
+        <li data-t>Une entre sí los extremos de los dos cables (con el adaptador THRU) y mide el <b>directo</b>.</li>
+        <li data-t>Opcional: separa los cables, deja los dos extremos sin conectar y mide el <b>aislamiento</b>.</li>
+        <li data-t>Pon el dispositivo entre los dos cables y <b>mide</b>. Si cambias el rango o los puntos, repite el directo.</li>
+      </ol>
+      <div class="leyenda" id="s21-pasos"></div>
+      <div class="botones">
+        <button data-t id="s21-thru" type="button">1. Medir el directo</button>
+        <button data-t id="s21-aisl" type="button">2. Medir el aislamiento</button>
+        <button data-t id="s21-medir" class="primario" type="button">3. Medir el dispositivo</button>
+      </div>
+      <div class="leyenda" id="s21-nota" role="status"></div>
+      <div id="s21-resultado" hidden>
+        <canvas id="s21-g"></canvas>
+        <div class="tabla-scroll"><table id="s21-tabla"></table></div>
+        <div class="botones">
+          <button data-t id="s21-ref" type="button">Guardar como referencia</button>
+          <button data-t id="s21-csv" type="button">CSV</button>
+        </div>
+        <div data-t class="leyenda">Para comparar la ganancia de dos antenas: pon una antena fija en CH0 y la primera antena a prueba en CH1, a varios metros. Mide, guárdala como referencia, cámbiala por la segunda en el mismo sitio y vuelve a medir: la diferencia en dB es la que hay entre las dos en esa dirección. Los rebotes de alrededor la falsean, así que repítela en varios sitios.</div>
+      </div>
+    </details>
+  </section>
+
   <div id="resultados" hidden>
     <div id="avisos-medida" class="alpha" hidden></div>
 

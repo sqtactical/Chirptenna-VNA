@@ -41,6 +41,7 @@ chart, impedance, SWR, phase, group delay). It works for **any antenna**; it was
 - **Compare antennas**: save several measurements with a name and compare them in a table and a chart.
 - **Ham radio tools** (Advanced mode): L matching network with E24 values, coax and stub measurement, removing the cable
   from the measurement, Q of traps and resonators, a check of a 1:1 choke or balun and of an EFHW transformer (9:1, 49:1, 64:1), a "Live" mode to tune a tuner, and a per-band verdict for multiband antennas.
+- **Cables and two ports** (Advanced mode): TDR to find how many metres away a cable fault is, and S21 through CH1 for filters, attenuators, cable loss and comparing the gain of two antennas. Tested with simulated data only.
 - **Expert tools**: compare with a Touchstone file (`.s1p`/`.s2p`) or with the `resultado.json` of a Chirptenna simulation
   (estimates the real εr), sweep averaging with estimated noise, and a console API (`window.chirptenna`).
 - **Read the verdict aloud**.

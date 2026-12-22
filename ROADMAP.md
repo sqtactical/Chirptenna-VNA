@@ -90,7 +90,7 @@ Sin esto nada de lo de abajo es fiable: hasta hoy solo hay emulador y datos real
       exportar a la lista de componentes. Reutiliza la lógica de `antenas/ajuste.py` de Chirptenna. **M**
 - [x] 📡 **Sintonizador (ATU)** (19-11, botón «En vivo» del modo Avanzado: 101 puntos sin parar, ROE mínima y del centro en grande; sin probar con el equipo real): modo «ver en vivo» con barrido rápido continuo y la ROE en grande, para ajustar a mano un
       acoplador o un gamma match mirando la pantalla. **M**
-- [ ] 📡🟡 **Bobinas de choque y baluns** (requiere S21, Fase 3): atenuación en modo común y relación de transformación. **M**
+- [~] 📡🟡 **Bobinas de choque y baluns** (hecho con S11: |Z| del choke y ROE del transformador; con el S21 ya disponible falta la atenuación en modo común): atenuación en modo común y relación de transformación. **M**
 - [~] 📡 **HF por debajo de 1,8 MHz** (19-11: aviso automático de precisión si el barrido empieza por debajo de 1,8 MHz; falta comprobar el comportamiento real del equipo en 136 kHz / 475 kHz): los NanoVNA pierden
       precisión abajo. **S**
 
@@ -100,10 +100,10 @@ Sin esto nada de lo de abajo es fiable: hasta hoy solo hay emulador y datos real
       automática del modelo y del firmware (DiSlord, Hugen). Las bandas hasta 6 GHz ya están en `bandas.json`. **L**
 - [~] 🔴 **Modelo de patrones de calibración** (21-11: `js/patrones.js`, formulario «Modelo de los patrones del kit» en Avanzado, resuelve Ed/Es/Er con los Γ reales; falta una biblioteca de kits comunes con valores medidos y aplicar el modelo a calibraciones ya hechas): retardo y pérdida del offset, C0–C3 del OPEN, L0–L3 del SHORT, carga no ideal;
       kits predefinidos y editor. Mejora la precisión por encima de ~1 GHz. **M**
-- [ ] 🔴 **Dos puertos (S21)**: calibración respuesta + aislamiento y luego SOLT/enhanced response; filtros, amplificadores,
+- [~] 🔴 **Dos puertos (S21)** (22-12: `js/s21.js`, tarjeta «Cables y dos puertos»: directo + aislamiento y respuesta mejorada si hay calibración de la app, corte a −3 dB, valor en una frecuencia, referencia para comparar antenas, CSV; probado con simulador y emulador, falta el equipo real y corregir la adaptación del CH1): calibración respuesta + aislamiento y luego SOLT/enhanced response; filtros, amplificadores,
       atenuadores, ganancia relativa entre dos antenas (medida de **ganancia comparativa** en campo), aislamiento entre
       antenas de un mismo nodo. **L**
-- [ ] 🔴 **Dominio del tiempo (TDR)**: transformada inversa con ventanas, paso y respuesta al impulso, localización de
+- [~] 🔴 **Dominio del tiempo (TDR)** (22-12: `js/tdr.js`, distancia y tipo de cada discontinuidad, ecos marcados e impedancia a lo largo del cable; probado con datos simulados, falta un cable real y el time gating): transformada inversa con ventanas, paso y respuesta al impulso, localización de
       discontinuidades en un coaxial o en una pista de PCB, **time gating** para quitar reflexiones del entorno. **L**
 - [x] 🔴 **Promediado y estadística** (20-11: casilla «Promediar barridos» 1–20, ruido típico en |S11|; el ruido sube el umbral de prominencia sobre los 3 dB): N barridos, desviación por punto, ruido del sistema estimado y usado como umbral
       de prominencia (hoy fijo en 3 dB). **S**

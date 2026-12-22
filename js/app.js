@@ -22,6 +22,7 @@ import { parametrosIncertidumbre, rangoAdaptacion } from './incertidumbre.js';
 import { PATRONES_IDEALES, IDS_PATRONES, patronesDeCampos, camposDePatrones, cargarPatrones, guardarPatrones } from './patrones.js';
 import { leerResultadoChirptenna, deducirEr, leerObjetivoUrl } from './puente.js';
 import { iniciarMateriales } from './materiales.js';
+import { iniciarMedidasExtra } from './medidasextra.js';
 import { veredictosPorBanda, resumenPorBanda, avisosArrastre } from './multibanda.js';
 import { codificar, decodificar, registroParaEnlace, validarRegistro, medidaDeRegistro, enlaceDe, codigoDeHash } from './compartir.js';
 
@@ -64,6 +65,8 @@ function descargar(nombre, contenido, tipo) {
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+let extra = null; // tarjeta «Cables y dos puertos»
 
 // ---------- Conexion ----------
 async function conectar() {
@@ -284,17 +287,33 @@ function rangoPlan() {
 }
 
 // Escaneo con la calibracion elegida: la del equipo, o datos sin corregir + calibracion de la app
-async function escanear(a, b, n, prog, esp) {
+async function escanearCal(a, b, n, prog, esp) {
   const j = calSeleccionada();
-  let r;
-  if (!j) r = await driver.scan(a, b, n, prog, esp);
-  else {
-    driver.setEstandar?.('antena');
-    r = corregir(j, await driver.scan(a, b, n, prog, esp, { bruto: true }));
-  }
+  if (!j) return driver.scan(a, b, n, prog, esp);
+  driver.setEstandar?.('antena');
+  return corregir(j, await driver.scan(a, b, n, prog, esp, { bruto: true }));
+}
+
+async function escanear(a, b, n, prog, esp) {
+  const r = await escanearCal(a, b, n, prog, esp);
   // «Quitar el cable» (modo Avanzado): lleva el plano de medida del conector al extremo del cable, donde está la antena
   return modo === 'avanzado' && $('cable-on').checked
     ? quitarCable(r, { largoM: +$('cable-largo').value, vf: +$('cable-vf').value, dbPor100m: +$('cable-db').value || 0 }) : r;
+}
+
+// Reserva el equipo para una medida de otra tarjeta (TDR, S21): bloquea Medir y En vivo, y trata los errores en su propio aviso
+async function usarEquipo(fn, avisar) {
+  if (!driver) return avisar(T('Conecta antes el equipo (o marca el modo simulado y pulsa Conectar).'), true);
+  if ($('medir').disabled || enVivo) return avisar(T('El equipo está ocupado con otra orden; espera a que termine.'), true);
+  $('medir').disabled = true; $('envivo').disabled = true;
+  try {
+    await fn({ driver, escanearCal, juego: calSeleccionada(), avisar });
+  } catch (e) {
+    avisar(e.message, true);
+    if (e.codigo === 'desconectado') perderConexion(e.message);
+  } finally {
+    $('medir').disabled = !driver; $('envivo').disabled = !driver;
+  }
 }
 
 // ---------- Analisis segun el modo ----------
@@ -822,7 +841,7 @@ function iniciarTema() {
     const oscuro = raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     raiz.dataset.theme = oscuro ? 'light' : 'dark';
     try { localStorage.setItem('tema', raiz.dataset.theme); } catch {}
-    redibujar();
+    redibujar(); extra?.redibujar();
   };
 }
 
@@ -923,6 +942,7 @@ async function iniciar() {
   $('envivo').onclick = alternarEnVivo;
   herramientas = iniciarHerramientas({ getUltimo: () => ultimo, descargar });
   iniciarMateriales({ getUltimo: () => ultimo });
+  extra = iniciarMedidasExtra({ usarEquipo, descargar });
   $('region').onchange = () => { soltarCompartida(); poblarObjetivo(); reanalizar(); };
   $('objetivo').onchange = () => { soltarCompartida(); $('campo-fobj').hidden = $('objetivo').value !== 'custom'; $('campo-mesh').hidden = $('objetivo').value !== 'meshtastic'; actualizarMesh(); poblarSegmentos(); reanalizar(); };
   $('segmento').onchange = reanalizar; // se mide la banda entera, así que cambiar de segmento no obliga a medir otra vez
@@ -1028,7 +1048,7 @@ async function iniciar() {
   }
 
   enlazarCursor();
-  window.addEventListener('resize', () => { redibujar(); renderComparar(); });
+  window.addEventListener('resize', () => { redibujar(); renderComparar(); extra?.redibujar(); });
 }
 
 iniciar();

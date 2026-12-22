@@ -90,6 +90,33 @@ function errores(f) {
   };
 }
 
+// Cable de ejemplo para el TDR: 12 m de RG-58 (VF 0,66), con un empalme malo a 7 m (sube la impedancia) y el extremo abierto
+export const CABLE_SIMULADO = { vf: 0.66, largo: 12, fallo: 7, rho: 0.12, dbPor100m: 12 };
+function gammaCable(f) {
+  const c = CABLE_SIMULADO, alfa = c.dbPor100m * Math.sqrt(f / 1e8) / 100;
+  const tramo = l => polar(10 ** (-2 * alfa * l / 20), -4 * Math.PI * f * l / (c.vf * 299792458));
+  const fin = tramo(c.largo - c.fallo), g = cdiv([c.rho + fin[0], fin[1]], [1 + c.rho * fin[0], c.rho * fin[1]]);
+  return cmul(tramo(c.fallo), g);
+}
+
+// Dispositivos de dos puertos de ejemplo. S21 ideal de cada uno:
+//  directo = CH0 y CH1 unidos; nada = sin conectar; filtro = paso banda de 868 MHz (Butterworth de orden 3, 60 MHz, 1,5 dB de pérdida)
+function s21Dispositivo(nombre, f) {
+  if (nombre === 'directo') return [1, 0];
+  if (nombre !== 'filtro') return [0, 0];
+  const p = [0, (868 / 60) * (f / 868e6 - 868e6 / f)];
+  // H(p) = 1 / ((p + 1)(p² + p + 1))
+  const den = cmul([1, p[1]], ca(cmul(p, p), [1, p[1]])), h = cdiv([10 ** (-1.5 / 20), 0], den);
+  return h;
+}
+function gammaDispositivo(nombre, f) {
+  if (nombre === 'cable') return gammaCable(f);
+  if (nombre === 'directo') return polar(0.05, 0.5 - f / 1e9); // adaptación del CH1
+  if (nombre === 'nada') return [1, 0];
+  const h = s21Dispositivo(nombre, f), t = 10 ** (-1.5 / 20);
+  return polar(Math.sqrt(Math.max(0, 1 - (h[0] ** 2 + h[1] ** 2) / t ** 2)) * 0.95 + 0.03, -2 * Math.PI * f * 3e-10);
+}
+
 export class DriverSimulado {
   id = 'simulado';
   nombre = T('Simulado (sin hardware)');
@@ -104,7 +131,12 @@ export class DriverSimulado {
   // Solo existe en el simulado: en un equipo real el usuario conecta el patron a mano.
   setEstandar(nombre) { this.estandar = nombre; }
 
+  // Igual para las medidas de cable (TDR) y de dos puertos: 'cable', 'directo', 'nada', 'filtro' o null (la antena).
+  dispositivo = null;
+  setDispositivo(nombre) { this.dispositivo = nombre; }
+
   _gamma(f) {
+    if (this.dispositivo) return gammaDispositivo(this.dispositivo, f);
     switch (this.estandar) {
       case 'open': return [1, 0];
       case 'short': return [-1, 0];
@@ -120,21 +152,26 @@ export class DriverSimulado {
 
   async scan(startHz, stopHz, points, onProgress = () => {}, espaciado = 'log', { bruto = false } = {}) {
     const freq = new Float64Array(points), re = new Float64Array(points), im = new Float64Array(points);
+    const s21 = { re: new Float64Array(points), im: new Float64Array(points) };
     for (let i = 0; i < points; i++) {
       const f = espaciado === 'log'
         ? startHz * Math.pow(stopHz / startHz, i / (points - 1))
         : startHz + (i * (stopHz - startHz)) / (points - 1);
-      let g = this._gamma(f);
+      let g = this._gamma(f), t = s21Dispositivo(this.dispositivo, f);
       if (bruto) {
         const e = errores(f);
+        // S21 en bruto: seguimiento de transmisión con retardo, adaptación de fuente y una fuga entre puertos de −70 dB
+        const eg = cmul(e.es, g);
+        t = ca(cdiv(cmul(polar(0.8, -2 * Math.PI * f * 4e-9), t), [1 - eg[0], -eg[1]]), polar(3e-4, f / 3e8));
         const m = cdiv(cmul(e.er, g), [1 - cmul(e.es, g)[0], -cmul(e.es, g)[1]]);
         g = [e.ed[0] + m[0], e.ed[1] + m[1]];
       }
       const ruido = (Math.random() - 0.5) * 0.004;
+      s21.re[i] = t[0] + (Math.random() - 0.5) * 1e-4; s21.im[i] = t[1] + (Math.random() - 0.5) * 1e-4;
       freq[i] = f; re[i] = g[0] + ruido; im[i] = g[1] + ruido;
       if (i % 100 === 0) { onProgress(i / points); await new Promise(r => setTimeout(r, 0)); }
     }
     onProgress(1);
-    return { freq, re, im };
+    return { freq, re, im, s21 };
   }
 }

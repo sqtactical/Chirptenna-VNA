@@ -48,13 +48,14 @@ export function xAFrecuencia(canvas, freq, px) {
 }
 
 // series: [{ y: ArrayLike<number>, color?: string, nombre?: string }]
+// opts.lineal: eje X lineal en vez de logarítmico; opts.fmtX: texto de sus marcas (p. ej. metros en el TDR)
 // opts: { yMin, yMax, unidad, titulo, umbral, evaluacion, marcadorF, claro, ancho, alto, dpr }
 export function dibujarSerie(canvas, freq, series, opts = {}) {
   const { c, w, h, t } = preparar(canvas, opts);
   const m = MARGEN;
   const fmin = freq[0], fmax = freq[freq.length - 1];
   let [yMin, yMax] = opts.yMin != null && opts.yMax != null ? [opts.yMin, opts.yMax] : rangoAuto(series);
-  const X = f => m.l + ((Math.log10(f) - Math.log10(fmin)) / (Math.log10(fmax) - Math.log10(fmin))) * (w - m.l - m.r);
+  const X = opts.lineal ? f => m.l + ((f - fmin) / (fmax - fmin)) * (w - m.l - m.r) : f => m.l + ((Math.log10(f) - Math.log10(fmin)) / (Math.log10(fmax) - Math.log10(fmin))) * (w - m.l - m.r);
   const Y = v => m.t + (1 - (Math.min(Math.max(v, yMin), yMax) - yMin) / (yMax - yMin)) * (h - m.t - m.b);
 
   // regiones horizontales (p. ej. los niveles de ROE), con su etiqueta a la derecha
@@ -98,7 +99,15 @@ export function dibujarSerie(canvas, freq, series, opts = {}) {
     c.beginPath(); c.moveTo(m.l, Y(v)); c.lineTo(w - m.r, Y(v)); c.stroke();
     c.fillText(`${+v.toPrecision(4)}${opts.unidad ? ' ' + opts.unidad : ''}`, 4, Y(v) + 4);
   }
-  for (let d = Math.floor(Math.log10(fmin)); d <= Math.ceil(Math.log10(fmax)); d++) {
+  if (opts.lineal) {
+    const px = pasoBonito(fmax - fmin, Math.max(3, w / 110));
+    c.textAlign = 'center';
+    for (let f = Math.ceil(fmin / px) * px; f <= fmax + px * 1e-6; f += px) {
+      c.beginPath(); c.moveTo(X(f), m.t); c.lineTo(X(f), h - m.b); c.stroke();
+      c.fillText(opts.fmtX ? opts.fmtX(f) : `${+(f / 1e6).toPrecision(5)}M`, Math.min(X(f), w - 22), h - m.b + 14);
+    }
+    c.textAlign = 'left';
+  } else for (let d = Math.floor(Math.log10(fmin)); d <= Math.ceil(Math.log10(fmax)); d++) {
     for (const k of [1, 2, 5]) {
       const f = k * 10 ** d;
       if (f < fmin || f > fmax) continue;

@@ -133,7 +133,7 @@ export class DriverNanoVNAH {
     });
   }
 
-  // Devuelve { freq: Float64Array (Hz), re: Float64Array, im: Float64Array } de S11.
+  // Devuelve { freq: Float64Array (Hz), re: Float64Array, im: Float64Array } de S11 y s21: { re, im } (null si el equipo no lo envía).
   // El equipo aplica la calibracion que tenga activa.
   // espaciado: 'log' (por bloques: cada bloque es lineal, pero los bloques siguen una progresion geometrica)
   // o 'lineal'. El comando scan solo admite rangos lineales, asi que el espaciado log se logra encadenando scans.
@@ -166,6 +166,7 @@ export class DriverNanoVNAH {
       ? i => startHz * Math.pow(stopHz / startHz, i / (points - 1))
       : i => startHz + (i * (stopHz - startHz)) / (points - 1);
     const freq = new Float64Array(points), re = new Float64Array(points), im = new Float64Array(points);
+    let s21 = { re: new Float64Array(points), im: new Float64Array(points) };
     const C = this.puntosPorBloque;
     let hecho = 0;
     while (hecho < points) {
@@ -175,22 +176,24 @@ export class DriverNanoVNAH {
       if (i1 - i0 < 1) { i0 = i1 - 1; skip = 1; } // un scan necesita >=2 puntos: se solapa 1 punto
       const n = i1 - i0 + 1;
       const f0 = Math.round(objetivo(i0)), f1 = Math.round(objetivo(i1));
-      // Mascara 7 (frecuencia + S11 + S21), igual que vna/nanovna.py de Chirptenna. Se usan solo freq y S11.
+      // Mascara 7 (frecuencia + S11 + S21), igual que vna/nanovna.py de Chirptenna.
       const out = await this._cmd(`scan ${f0} ${f1} ${n} 7`, 20000);
       const filas = [];
       for (const l of out.split(/\r?\n/)) {
-        const m = l.trim().match(/^(\d+)\s+(-?[\d.eE+-]+)\s+(-?[\d.eE+-]+)(?:\s+-?[\d.eE+-]+\s+-?[\d.eE+-]+)?$/);
-        if (m) filas.push([+m[1], +m[2], +m[3]]);
+        const m = l.trim().match(/^(\d+)\s+(-?[\d.eE+-]+)\s+(-?[\d.eE+-]+)(?:\s+(-?[\d.eE+-]+)\s+(-?[\d.eE+-]+))?$/);
+        if (m) filas.push([+m[1], +m[2], +m[3], m[4], m[5]]);
       }
       if (filas.length !== n) throw new ErrorEquipo('respuesta', T('Bloque {0}-{1}: se esperaban {2} puntos y llegaron {3}. Repite la medida; si se repite, prueba otro cable USB.', f0, f1, n, filas.length));
       for (let k = skip; k < n; k++) {
         const j = i0 + k;
-        [freq[j], re[j], im[j]] = filas[k];
+        const [f, r, i, r21, i21] = filas[k];
+        freq[j] = f; re[j] = r; im[j] = i;
+        if (r21 === undefined) s21 = null; else if (s21) { s21.re[j] = +r21; s21.im[j] = +i21; }
       }
       hecho = i1 + 1;
       onProgress(hecho / points);
     }
     try { await this._cmd('resume', 3000); } catch {}
-    return { freq, re, im };
+    return { freq, re, im, s21 };
   }
 }

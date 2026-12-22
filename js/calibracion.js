@@ -55,7 +55,7 @@ function preparar(seg) {
   return (seg._p = { mag, fase });
 }
 
-function terminosEn(seg, f) {
+export function terminosEn(seg, f) {
   const fr = seg.freq, n = fr.length, p = preparar(seg);
   let lo = 0, hi = n - 1;
   while (hi - lo > 1) { const m = (lo + hi) >> 1; fr[m] <= f ? (lo = m) : (hi = m); }
@@ -76,6 +76,9 @@ export function corregirPunto(seg, f, re, im) {
 
 const tol = f => 2 + f * 1e-4;
 const cubre = (seg, f) => f >= seg.freq[0] - tol(f) && f <= seg.freq[seg.freq.length - 1] + tol(f);
+
+// Tramo mas reciente del juego que cubre la frecuencia f (null si ninguno)
+export const tramoPara = (juego, f) => juego.segmentos.filter(s => cubre(s, f)).sort((a, b) => b.fecha - a.fecha)[0] ?? null;
 
 // Intervalos [a, b] de [fIni, fFin] que ningun tramo del juego cubre.
 export function faltante(segmentos, fIni, fFin) {
