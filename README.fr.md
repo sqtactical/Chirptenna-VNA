@@ -3,21 +3,70 @@
   <img src="img/logo-vna.png" alt="Chirptenna VNA" width="560">
 </picture></p>
 
-# Chirptenna VNA
+<h1 align="center">Mesure ton antenne et découvre combien couper</h1>
 
-[Español](README.md) · [English](README.en.md) · **Français** · [Deutsch](README.de.md)
+<p align="center">Branche le NanoVNA, appuie sur Mesurer et lis le verdict : « Raccourcis l'antenne de 3 % ».<br>Dans le navigateur, sans rien installer. Convient à toutes les antennes.</p>
 
-Assistant web pour **mesurer une antenne avec un NanoVNA** depuis le navigateur, sans rien installer : il dit si elle
-résonne là où tu veux, s'il faut **l'allonger ou la raccourcir et de combien**, et donne tous ses paramètres (abaque de
-Smith, impédance, ROS, phase, temps de groupe). Il convient à **n'importe quelle antenne** ; il est né dans le projet
-[Chirptenna](https://sqtactical.github.io/chirptenna/) (générateur d'antennes fractales pour PCB) et en partage le style.
+<p align="center">
+<a href="https://sqtactical.github.io/Chirptenna-VNA/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Ouvrir-l%27application-1565c0?style=for-the-badge" alt="Ouvrir l'application"></a>
+<a href="https://sqtactical.github.io/Chirptenna-VNA/diagnostico.html"><img src="https://img.shields.io/badge/%F0%9F%94%8C_V%C3%A9rifier-ton_NanoVNA-c8892b?style=for-the-badge" alt="Vérifier ton NanoVNA"></a>
+</p>
 
-> **État : alpha.** Testé avec un émulateur du shell de l'appareil et avec des données réelles d'un NanoVNA-H, **mais le
-> pilote n'a pas encore été exécuté sur un appareil connecté**. D'ici là, considère-le comme expérimental.
+<p align="center">
+<a href="https://github.com/sqtactical/Chirptenna-VNA/actions/workflows/pruebas.yml"><img src="https://github.com/sqtactical/Chirptenna-VNA/actions/workflows/pruebas.yml/badge.svg" alt="Tests"></a>
+<a href="https://github.com/sqtactical/Chirptenna-VNA/releases"><img src="https://img.shields.io/github/v/release/sqtactical/Chirptenna-VNA?include_prereleases&label=version" alt="version"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-blue" alt="AGPL-3.0"></a>
+</p>
 
-**Utilise-le maintenant : <https://sqtactical.github.io/Chirptenna-VNA/>** (Chrome ou Edge de bureau ; il a un mode simulé pour essayer sans appareil).
+<p align="center"><a href="README.md">Español</a> · <a href="README.en.md">English</a> · <b>Français</b> · <a href="README.de.md">Deutsch</a></p>
 
-## Ce qu'il fait
+<p align="center"><a href="https://sqtactical.github.io/Chirptenna-VNA/"><img src="docs/capturas/fr/veredicto.png" alt="Résultat en mode Simple : il faut raccourcir l'antenne, avec la courbe de ROS en dessous" width="820"></a><br><sub>Résultat avec l'une des antennes d'exemple du mode simulé.</sub></p>
+
+> [!WARNING]
+> **Version alpha.** Testé avec un émulateur et avec des données réelles d'un NanoVNA-H, **mais le pilote n'a pas encore été exécuté sur un
+> appareil connecté**. Si tu l'essaies avec le tien, [dis-nous comment ça s'est passé](https://github.com/sqtactical/Chirptenna-VNA/issues).
+
+Pas de NanoVNA sous la main ? Coche **« Mode simulé »** : il contient 13 antennes d'exemple.
+
+## Comment ça marche
+
+<table>
+<tr>
+<td align="center" width="25%" valign="top"><img src="img/variantes/estado-conecta.svg" alt="" height="110"><br><b>1 · Branche</b><br>Le NanoVNA en USB, avec Chrome ou Edge de bureau</td>
+<td align="center" width="25%" valign="top"><img src="img/variantes/osl-tramos.svg" alt="" height="110"><br><b>2 · Étalonne</b><br>Un assistant te guide avec open, short et load</td>
+<td align="center" width="25%" valign="top"><img src="img/variantes/estado-midiendo.svg" alt="" height="110"><br><b>3 · Mesure</b><br>Choisis la bande et éloigne-toi pendant le compte à rebours</td>
+<td align="center" width="25%" valign="top"><img src="img/variantes/roe-muy-bien.svg" alt="" height="110"><br><b>4 · Ajuste</b><br>Il te dit s'il faut allonger ou couper, et de combien</td>
+</tr>
+</table>
+
+## Ce que tu verras
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/capturas/fr/calibracion.png"><img src="docs/capturas/fr/calibracion.png" alt="Étalonnage guidé" width="100%"></a><br><b>Étalonnage guidé</b><br>Avec des dessins et par tronçons : tu peux t'arrêter et reprendre un autre jour.</td>
+<td width="50%" valign="top"><a href="docs/capturas/fr/avanzado.png"><img src="docs/capturas/fr/avanzado.png" alt="Mode Avancé" width="100%"></a><br><b>Mode Avancé</b><br>Abaque de Smith, impédance, phase, ROS et temps de groupe.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/capturas/fr/comparar.png"><img src="docs/capturas/fr/comparar.png" alt="Comparer des antennes" width="100%"></a><br><b>Comparer des antennes</b><br>Celle d'origine, celle achetée et celle faite maison sur le même graphique.</td>
+<td width="50%" valign="top"><a href="docs/capturas/fr/tdr.png"><img src="docs/capturas/fr/tdr.png" alt="Chercher les défauts d'un câble" width="100%"></a><br><b>Chercher les défauts d'un câble</b><br>Le TDR dit à combien de mètres se trouve la mauvaise épissure ou la coupure.</td>
+</tr>
+</table>
+
+## Pour qui
+
+<table>
+<tr>
+<td align="center" width="50%" valign="top"><img src="img/variantes/tipo-principiante.svg" alt="" height="110"><br><b>Débutants</b><br>Des couleurs, des phrases claires et aucun décibel</td>
+<td align="center" width="50%" valign="top"><img src="img/variantes/tipo-meshtastic.svg" alt="" height="110"><br><b>Meshtastic</b><br>Calcule la fréquence de ton canal et y juge l'antenne</td>
+</tr>
+<tr>
+<td align="center" width="50%" valign="top"><img src="img/variantes/tipo-radioaficionado.svg" alt="" height="110"><br><b>Radioamateurs</b><br>Réseau en L, coaxial et stubs, trappes, chokes et EFHW</td>
+<td align="center" width="50%" valign="top"><img src="img/variantes/tipo-experto.svg" alt="" height="110"><br><b>Experts RF</b><br>Touchstone, S21, TDR et comparaison avec la simulation</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Toutes les fonctions</b></summary>
 
 - **Mode Simple** : tu choisis la bande (radioamateur de MF à SHF, ISM européennes et américaines) ou un balayage
   général, tu mesures et tu lis un verdict (« Allonge l'antenne de 3,2 % », « couvre la bande », « ne résonne pas dans la plage »…).
@@ -49,30 +98,40 @@ Smith, impédance, ROS, phase, temps de groupe). Il convient à **n'importe quel
 - **Langues** : espagnol, anglais, français et allemand (sélecteur dans l'en-tête ; choisie automatiquement selon le
   navigateur ou avec `?idioma=fr`). Les traductions ont été faites par Claude et gagneraient à être relues par un locuteur natif.
 
-## Appareils
+</details>
+
+## Compatible avec
+
+| NanoVNA | Ça marche ? |
+|---|---|
+| **NanoVNA-H / H4** avec firmware DiSlord 1.2.x ou DipStick | ✅ Pris en charge, pas encore essayé avec l'appareil connecté |
+| NanoVNA V2, V2 Plus4, F V3 et LiteVNA | 🕓 Prévu |
+
+**Tes mesures ne quittent pas ton ordinateur** : tout est calculé dans le navigateur. Rien n'est effacé non plus sur le NanoVNA : `save` n'est jamais envoyé.
+
+<details>
+<summary><b>Détail par appareil</b></summary>
 
 | Appareil | État |
 |---|---|
 | NanoVNA-H / H4 avec firmware **DiSlord** 1.2.x (jusqu'à 2,7 GHz) et [**DipStick**](https://github.com/HamRadioDude/NanoVNA-DipStick) (fork de DiSlord, même protocole ; testé uniquement avec l'émulateur) | Pris en charge (pilote `js/drivers/nanovna-h.js`) ; non essayé avec le matériel connecté |
 | NanoVNA V2, V2 Plus4, F V3, LiteVNA (jusqu'à 6 GHz) | Prévu : les bandes jusqu'à 6 GHz sont déjà dans `bandas.json` ; les pilotes manquent |
 
-## Comment l'utiliser
-
-Il faut **Chrome ou Edge de bureau** (Web Serial) et une page servie en `https` ou en `localhost`.
-
-```powershell
-python -m http.server 8765
-```
-
-puis ouvre <http://localhost:8765>. Sans appareil, coche **« Mode simulé »** : une antenne d'exemple avec deux résonances et
-des erreurs de mesure réalistes pour essayer l'étalonnage.
+</details>
 
 ### Essayer avec ton NanoVNA
 
 Ouvre **[diagnostico.html](diagnostico.html)** avec l'appareil connecté : il vérifie le protocole, la limite de points, les
 temps et que la mesure brute restaure l'étalonnage, et génère un rapport texte à coller dans un ticket. Il n'envoie jamais `save`.
 
-## Aller-retour des antennes (Chirptenna Wire et Chirptenna)
+## La famille Chirptenna
+
+- **[Chirptenna](https://github.com/sqtactical/chirptenna)**: Conçois des antennes imprimées pour ton PCB.
+- **[Chirptenna Wire](https://github.com/sqtactical/Chirptenna-Wire)**: Plans d'antennes en fil, tige et coaxial.
+- **Chirptenna VNA**: Mesure n'importe laquelle. Tu es ici.
+
+<details>
+<summary><b>Comment passer une antenne d'un programme à l'autre</b></summary>
 
 Les antennes voyagent dans des fichiers ordinaires ; rien à configurer. Avec **Chirptenna Wire** (antennes filaires, NEC2) :
 
@@ -87,7 +146,34 @@ accepte aussi le `resultado.json` d'une simulation de Chirptenna (elle compare l
 du substrat). La simulation est en espace libre, sans câble : une référence, pas une mesure. Pour comparer plusieurs antennes mesurées
 entre elles, utilise **Comparer des antennes**.
 
-## Tests
+</details>
+
+## Limites connues
+
+- Les étalons sont supposés **idéaux** (OPEN +1, SHORT −1, LOAD 0) : avec des kits bon marché il y a une erreur au-dessus
+  de ~1 GHz. Un modèle avec retard et capacité de l'OPEN est en attente.
+- **Les bords des bandes sont écrits de mémoire**, sans vérification avec les plans de fréquences nationaux. Vérifie-les
+  avant de t'y fier (réglementation, puissances et canaux sont à part).
+- 101 points maximum par `scan` de l'appareil ; les longs balayages sont enchaînés et prennent du temps.
+- Le temps de groupe est bruité (dérivée de la phase).
+- **Les incertitudes sont uniquement indicatives.** La plage de la perte de retour vient de la vérification de l'étalonnage et de marges typiques supposées ; l'incertitude réelle peut être plus grande. Inadapté à la métrologie sans étalons calibrés et traçables.
+
+<details>
+<summary><b>L'exécuter sur ton ordinateur</b></summary>
+
+Il faut **Chrome ou Edge de bureau** (Web Serial) et une page servie en `https` ou en `localhost`.
+
+```powershell
+python -m http.server 8765
+```
+
+puis ouvre <http://localhost:8765>. Sans appareil, coche **« Mode simulé »** : une antenne d'exemple avec deux résonances et
+des erreurs de mesure réalistes pour essayer l'étalonnage.
+
+</details>
+
+<details>
+<summary><b>Pour les développeurs : tests et structure</b></summary>
 
 ```powershell
 npm test
@@ -97,8 +183,6 @@ node herramientas/i18n.mjs faltan
 Node ≥ 20, sans dépendances. Ils couvrent le pilote face à un émulateur du shell DiSlord (`pruebas/emulador.mjs`),
 l'analyse (résonances, recommandation, bandes), l'étalonnage par tronçons et des **données réelles** (`pruebas/datos/`) :
 la correction SOL en JS coïncide avec celle en Python du projet Chirptenna (`vna/calibracion.py`) et une antenne de 868 MHz mesurée donne le résultat attendu.
-
-## Structure
 
 ```
 index.html  estilos.css  bandas.json
@@ -113,15 +197,7 @@ js/drivers/        nanovna-h.js (Web Serial) et simulado.js
 pruebas/           node:test, émulateur et données réelles
 ```
 
-## Limites connues
-
-- Les étalons sont supposés **idéaux** (OPEN +1, SHORT −1, LOAD 0) : avec des kits bon marché il y a une erreur au-dessus
-  de ~1 GHz. Un modèle avec retard et capacité de l'OPEN est en attente.
-- **Les bords des bandes sont écrits de mémoire**, sans vérification avec les plans de fréquences nationaux. Vérifie-les
-  avant de t'y fier (réglementation, puissances et canaux sont à part).
-- 101 points maximum par `scan` de l'appareil ; les longs balayages sont enchaînés et prennent du temps.
-- Le temps de groupe est bruité (dérivée de la phase).
-- **Les incertitudes sont uniquement indicatives.** La plage de la perte de retour vient de la vérification de l'étalonnage et de marges typiques supposées ; l'incertitude réelle peut être plus grande. Inadapté à la métrologie sans étalons calibrés et traçables.
+</details>
 
 ## Feuille de route
 

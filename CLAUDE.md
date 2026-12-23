@@ -78,3 +78,5 @@ va antes que todo lo demás. Resumen:
 - Repo privado en GitHub: `sqtactical/Chirptenna-VNA` (publicar la web con `.github/workflows/pages.yml` si el plan lo permite).
 
 - **READMEs en cuatro idiomas**: `README.md` (castellano, fuente), `README.en.md`, `README.fr.md` y `README.de.md` van en paralelo (mismos apartados). Al cambiar uno, actualizar los otros tres.
+  Arriba van las capturas (`docs/capturas/<idioma>/`, con `python herramientas/capturas_readme.py --canal msedge`: modo simulado, sin equipo, ~40 s) y
+  lo largo en `<details>`.
